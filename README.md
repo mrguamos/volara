@@ -15,7 +15,19 @@ It doesn't install an audio driver. Volara uses the process taps Apple added to 
 
 ## Install
 
-There's no signed download yet, so for now you build it yourself. You need macOS 14.2 or later, Xcode (for the macOS SDK and the Metal compiler) and Rust.
+Download `Volara-0.1.0.zip` from the [latest release](https://github.com/mrguamos/volara/releases/latest), unzip it and move Volara to Applications. It needs macOS 14.2 or later on Apple Silicon.
+
+The app isn't notarized by Apple yet, so the first launch takes a detour:
+
+1. Double-click Volara. macOS refuses to open it.
+2. Open System Settings > Privacy & Security, scroll down, and click "Open Anyway" next to the message about Volara.
+3. Confirm, then allow Volara to record system audio when it asks.
+
+After that it opens like any other app.
+
+## Build from source
+
+You need macOS 14.2 or later, Xcode (for the macOS SDK and the Metal compiler) and Rust.
 
 ```sh
 git clone https://github.com/mrguamos/volara.git
