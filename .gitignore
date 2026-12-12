@@ -1,0 +1,6 @@
+/target
+/run
+*.app
+.DS_Store
+.sign-identity
+*.aiff

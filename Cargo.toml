@@ -1,0 +1,19 @@
+[package]
+name = "volara"
+version = "0.1.0"
+edition = "2021"
+description = "Per-app volume mixer for the macOS menu bar"
+license = "MIT"
+publish = false
+build = "build.rs"
+
+[dependencies]
+gpui-kit = "0.11.0"
+raw-window-handle = "0.6"
+
+[build-dependencies]
+cc = "1"
+
+[dev-dependencies]
+gpui-kit = { version = "0.11.0", features = ["test-support"] }
+image = { version = "0.25.1", default-features = false, features = ["png"] }
