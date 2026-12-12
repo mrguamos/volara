@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 if ! command -v cargo >/dev/null && [ -d /opt/homebrew/opt/rustup/bin ]; then
     PATH=/opt/homebrew/opt/rustup/bin:$PATH
 fi
+export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=~"
 cargo build --release
 
 app=Volara.app
