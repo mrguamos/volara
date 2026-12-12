@@ -103,8 +103,24 @@ fn main() {
         cx.run_until_parked();
     }
     cx.update_window(handle, |_, window, cx| window.render_frame(cx)).unwrap();
-    cx.capture_screenshot(handle)
-        .expect("offscreen render")
-        .save(path)
-        .unwrap();
+    let mut img = cx.capture_screenshot(handle).expect("offscreen render");
+    round_corners(&mut img, 16.0);
+    img.save(path).unwrap();
+}
+
+fn round_corners(img: &mut image::RgbaImage, radius_pt: f32) {
+    let (w, h) = img.dimensions();
+    let r = radius_pt * w as f32 / 440.0;
+    for y in 0..h {
+        for x in 0..w {
+            let cx = (x as f32 + 0.5).clamp(r, w as f32 - r);
+            let cy = (y as f32 + 0.5).clamp(r, h as f32 - r);
+            let d = ((x as f32 + 0.5 - cx).powi(2) + (y as f32 + 0.5 - cy).powi(2)).sqrt();
+            let coverage = (r - d + 0.5).clamp(0.0, 1.0);
+            if coverage < 1.0 {
+                let p = img.get_pixel_mut(x, y);
+                p[3] = (p[3] as f32 * coverage) as u8;
+            }
+        }
+    }
 }
